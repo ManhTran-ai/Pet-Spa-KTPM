@@ -11,7 +11,14 @@ reports/playwright-html/
 # Báo cáo Lighthouse thô sinh mỗi lần chạy (~9 MB): chỉ giữ bản tổng hợp
 # (reports/raw/lighthouse-summary.csv) để truy vết.
 reports/raw/lighthouse-*.json
-submission/
+submission/*
+# Trừ 4 tài liệu bàn giao giảng viên yêu cầu — đây là sản phẩm cuối của đồ án.
+!submission/README.md
+!submission/01-Dac-ta-yeu-cau-phan-mem-tom-tat.md
+!submission/02-Ke-hoach-kiem-thu-Test-Plan-tom-tat.md
+!submission/03-Thiet-ke-va-mo-ta-test-case.xlsx
+!submission/03-Thiet-ke-va-mo-ta-test-case.md
+!submission/04-Bao-cao-tom-tat-ket-qua-kiem-thu-va-loi.md
 .env
 .env.*
 !.env.example

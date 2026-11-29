@@ -63,6 +63,12 @@ tests/
   perf/                  Script k6
 
 scripts/                 Script Gate: req-check, rtm-build, rtm-check, exec-sync, exit-check, survey-*
+
+submission/              Hồ sơ nộp bài (4 tài liệu giảng viên yêu cầu) — xem submission/README.md
+  01-Dac-ta-yeu-cau-phan-mem-tom-tat.md
+  02-Ke-hoach-kiem-thu-Test-Plan-tom-tat.md
+  03-Thiet-ke-va-mo-ta-test-case.xlsx   (+ .md mô tả sheet)
+  04-Bao-cao-tom-tat-ket-qua-kiem-thu-va-loi.md
 ```
 
 ---
@@ -99,6 +105,8 @@ npm run exec:sync            # đồng bộ kết quả vào execution log + tes
 npm run assign:check         # 4 nguyên tắc phân công: cân bằng, ≥2 người/module, NFR chuyên trách
 npm run exit:check           # chấm EC-1..EC-8
 npm run gate                 # req:check + rtm:check + assign:check + exit:check
+npm run submission:all       # sinh lại 4 tài liệu nộp bài (01, 02, 03 xlsx, 04)
+npm run submission:check     # kiểm tra 4 tài liệu nhất quán với nguồn sự thật
 ```
 
 Tất cả script Gate phải **exit 0**.

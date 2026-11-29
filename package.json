@@ -29,7 +29,11 @@
     "lh:scan:booking": "node scripts/lighthouse-scan-booking.mjs",
     "exec:sync": "node scripts/exec-sync.mjs",
     "tc:record": "node scripts/tc-record.mjs",
-    "gate": "npm run req:check && npm run rtm:check && npm run assign:check && npm run exit:check"
+    "gate": "npm run req:check && npm run rtm:check && npm run assign:check && npm run exit:check",
+    "submission:docs": "node scripts/build-submission-docs.mjs",
+    "submission:xlsx": "node scripts/build-submission-excel.mjs",
+    "submission:all": "npm run submission:docs && npm run submission:xlsx",
+    "submission:check": "node scripts/check-submission.mjs && node scripts/check-markdown-tables.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",
@@ -38,6 +42,7 @@
     "@typescript-eslint/eslint-plugin": "^8.19.1",
     "@typescript-eslint/parser": "^8.19.1",
     "eslint": "^9.17.0",
+    "exceljs": "^4.4.0",
     "lighthouse": "^12.3.0",
     "typescript": "^5.7.3"
   }
