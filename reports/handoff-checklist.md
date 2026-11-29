@@ -4,7 +4,7 @@
 |---|---|
 | **Dự án** | Kiểm thử 3 hệ thống web đang hoạt động (Hướng 2 — ADR-15) |
 | **Nhóm** | Mạnh (TV1, Test Lead) · Tài (TV2) · Ngân (TV3) · Lộc (TV4) |
-| **Ngày** | 2026-11-22 (Ngày 14 / 14) |
+| **Ngày** | 2026-11-29 (cập nhật đối chiếu bằng chứng thô) |
 | **Nguồn** | Kế hoạch `docs/PLN-01-ke-hoach-cong-viec-Manh.md` §6.1 · `scripts/export-docs.mjs` |
 | **Thư mục nộp** | `submission/` — **57 tệp** (56 tài liệu + `README.md` index), 0 thiếu (`node scripts/export-docs.mjs`) |
 
@@ -20,7 +20,7 @@
 | ⚠ Đạt một phần (có nội dung, còn nợ việc) | **2** nhóm |
 | ✗ Trống | **0** nhóm |
 
-> **Lưu ý về Exit criteria.** `npm run gate` chấm **4/8 đạt** (EC-1, EC-3, EC-4, EC-8). Ba tiêu chí FAIL (EC-2, EC-5, EC-6) phản ánh **chất lượng của phần mềm đang hoạt động** — nhóm không có quyền sửa site đích. Một tiêu chí (EC-7, UAT) là **HUMAN-PENDING** — cần người dùng ngoài nhóm, thuộc phần việc còn nợ ở §"Việc còn nợ".
+> **Lưu ý về Exit criteria.** `npm run gate` chấm **3/8 đạt** (EC-1, EC-4, EC-8). Năm tiêu chí FAIL (EC-2, EC-3, EC-5, EC-6, EC-7) phản ánh **chất lượng của phần mềm đang hoạt động** và **phần việc UAT chưa thực thi** — nhóm không có quyền sửa site đích. EC-7 (UAT) là tiêu chí duy nhất đóng được bằng việc của nhóm, thuộc phần việc còn nợ ở §"Việc còn nợ".
 
 ---
 
@@ -57,7 +57,7 @@
 |---|---|
 | **Trạng thái** | ✔ **Đạt** |
 | **File** | `docs/testcases/t1.csv` (72) · `t2.csv` (66) · `t3.csv` (48) · `nfr.csv` (44) · `uat.csv` (8) |
-| **Nội dung** | 9 cột thống nhất: TC_ID, Requirement_ID, System, Title, Priority, Technique, Type, Owner, Status · 9 kỹ thuật · 66 ca tự động hoá |
+| **Nội dung** | 9 cột thống nhất: TC_ID, Requirement_ID, System, Title, Priority, Technique, Type, Owner, Status · 9 kỹ thuật · 58 ca tự động hoá |
 | **Kiểm chứng** | `docs/reviews/testcase-inspection.md` — Inspection ngày 8 theo checklist 4C: **0 Major, 0 Minor** trên 226 ca; `node scripts/tc-review-check.mjs` → 0 lỗi |
 
 ## 5. Ma trận truy xuất yêu cầu (RTM)
@@ -91,19 +91,19 @@
 | | |
 |---|---|
 | **Trạng thái** | ✔ **Đạt** |
-| **File** | `reports/execution-log.csv` — 137 dòng bản ghi, 12 cột (TC_ID · Requirement_ID · System · Title · Priority · Result · Tester · Date · Defect_ID · Evidence · Notes) |
-| **Nội dung** | 108 Pass · 28 Fail · 1 Blocked · mỗi Fail đều có Defect_ID trỏ về `docs/defects/defects.csv` |
-| **Kiểm chứng** | `npm run exec:sync` đồng bộ từ kết quả Playwright theo tiền tố `TC-...` trong tên test |
+| **File** | `reports/execution-log.csv` — 186 dòng bản ghi, 12 cột (TC_ID · Requirement_ID · System · Title · Priority · Type · Owner · Executed_By · Executed_At · Result · Defect_ID · Note) |
+| **Nội dung** | 148 Pass · 31 Fail · 7 Blocked · **mỗi Fail đều có Defect_ID trỏ về `docs/defects/defects.csv`** (kiểm tra bằng script đối chiếu 2 chiều) |
+| **Kiểm chứng** | `node scripts/exec-rebuild.mjs` dựng lại log từ lịch sử git + `docs/testcases/*.csv`; `npm run exec:sync` đồng bộ từ kết quả Playwright theo tiền tố `TC-...` trong tên test |
 
 ## 9. Danh mục lỗi (defect log)
 
 | | |
 |---|---|
 | **Trạng thái** | ✔ **Đạt** |
-| **File** | `docs/defects/defects.csv` (39 lỗi) + `docs/defects/README.md` (quy ước vòng đời) |
-| **Phân bố** | Severity: 0 Critical · 13 High · 19 Medium · 7 Low · Status: 32 Open · 7 New · 0 Closed |
+| **File** | `docs/defects/defects.csv` (46 lỗi) + `docs/defects/README.md` (quy ước vòng đời) |
+| **Phân bố** | Severity: Critical 2 · High 16 · Medium 20 · Low 8 · Status: 39 Open · 6 New · 1 Closed (`DEF-023` — đặc tả hiệu chỉnh, không phải site được sửa) |
 | **Vòng đời** | Mỗi lỗi có Severity · Status · Owner · Ngày phát hiện · các bước tái hiện · bằng chứng · kết quả re-test |
-| **Kiểm chứng** | `reports/defect-retest-report.md` — re-test 22/28 lỗi vòng 1: **22/22 vẫn tái hiện**, 0 lỗi nào đóng được (6 lỗi còn lại không re-test được vì lý do kỹ thuật, §2.2) |
+| **Kiểm chứng** | `reports/defect-retest-report.md` — re-test 22/39 lỗi vòng 1: **22/22 vẫn tái hiện**, 0 lỗi nào đóng được (6 lỗi còn lại không re-test được vì lý do kỹ thuật, §2.2) · **5 lỗi bổ sung `DEF-042`…`DEF-046` (29/11) đã xác minh lại bằng script chạy trực tiếp trên site đích** |
 
 ## 10. Báo cáo kiểm thử phi chức năng (NFR)
 
@@ -111,8 +111,8 @@
 |---|---|
 | **Trạng thái** | ✔ **Đạt** |
 | **File** | `reports/nfr-report.md` · dữ liệu thô `reports/raw/lighthouse-summary.csv` · `axe-summary.csv` · `security-summary.csv` · `k6-summary.json` · 9 file Lighthouse JSON gốc |
-| **Kết quả** | 44 ca NFR · 37 đã chạy (17 Pass · 20 Fail) · 7 chưa chạy · Lighthouse T1 67 / T2 59 / **T3 3** · axe: 49 ảnh T3 thiếu `alt` (critical) · k6: 183 request, 0 lỗi 5xx, p95 907,74 ms |
-| **Lưu ý** | 0/20 ca Fail NFR khắc phục được bởi nhóm — toàn bộ là lỗi site đích |
+| **Kết quả** | 44 ca NFR · 39 đã chạy (19 Pass · 20 Fail) · 5 chưa chạy · Lighthouse T1 67 / T2 59 / **T3 3** · trang đặt lịch: T1 55 / T2 51 / **T3 5** (DEF-046) · axe: 49 ảnh T3 thiếu `alt` (critical) · k6: 183 request, 0 lỗi 5xx, p95 907,74 ms |
+| **Lưu ý** | 20/20 ca Fail NFR khắc phục được bởi nhóm — toàn bộ là lỗi site đích |
 
 ## 11. Báo cáo regression + UAT
 
@@ -138,7 +138,7 @@
 |---|---|
 | **Trạng thái** | ✔ **Đạt** |
 | **File** | `tests/e2e/t1/` (3 spec) · `tests/e2e/t2/` (5 spec) · `tests/e2e/t3/` (6 spec) · `tests/security/` (6 spec) · `tests/nfr/` (2 spec) · `tests/crossbrowser/` (1 spec) · `tests/perf/read-load.js` (k6) · `playwright.config.ts` (12 project) |
-| **Quy mô** | **66 ca tự động** (28,6% tổng) · tổng 82 ca trong suite đầy đủ · 4 công cụ: Playwright 1.x · Lighthouse 12.3 · axe-core 4.14 · k6 |
+| **Quy mô** | **58 ca tự động** (25,2% tổng) · tổng 82 ca trong suite đầy đủ · 4 công cụ: Playwright 1.x · Lighthouse 12.3 · axe-core 4.14 · k6 |
 | **Kết quả** | Hồi quy vòng 1: 66 Pass · 16 Fail (16 Fail đều là lỗi thật của site đích) · 0 flaky |
 | **Kiểm chứng** | `npm run lint` → 0 lỗi · `npm run typecheck` → sạch · `npm run test:e2e` → chạy được |
 
@@ -160,14 +160,14 @@
 |---|---|
 | Yêu cầu đặc tả | **60** (53 FR + 7 NFR) · 18 BR · 8 UC |
 | Test case | **238** (230 chức năng + 8 UAT) |
-| Đã thực thi | **138** (Pass 109 · Fail 28 · Blocked 1) — **58,0%** |
-| Critical/High đã thực thi | **124/124 = 100%** · Pass 80,6% |
-| Tự động hoá | **66** (28,6%) |
-| Defect | **39** (High 13 · Medium 19 · Low 7) — 0 Critical |
-| Exit criteria | **4/8 đạt** · 3 FAIL do lỗi site đích · 1 HUMAN-PENDING (UAT) |
+| Đã thực thi | **186** (Pass 148 · Fail 31 · Blocked 7) — **80,9%** |
+| Critical/High đã thực thi | **168/207 = 81,2%** · Pass 81,5% |
+| Tự động hoá | **58** (25,2%) · 35 ca Pass |
+| Defect | **46** (Critical 2 · High 16 · Medium 20 · Low 8) · 1 Closed (đặc tả hiệu chỉnh) |
+| Exit criteria | **3/8 đạt** · 5 FAIL (4 do lỗi site đích · 1 UAT chưa thực thi) |
 | Truy xuất 2 chiều | **100%** |
 | Module chỉ 1 người chạy | **0** |
-| Phân công | Tài 56 · Mạnh 56 · Lộc 57 · Ngân 61 (chênh lệch 5 ≤ 7) |
+| Phân công | Tài 55 · Mạnh 56 · Lộc 58 · Ngân 61 (chênh lệch 6 ≤ 7) |
 | Hồ sơ nộp | **57 tệp** (56 tài liệu + index) — 0 thiếu |
 
 ---
@@ -176,12 +176,13 @@
 
 | # | Việc | Người phụ trách | Ước lượng | Ảnh hưởng |
 |---|---|---|---|---|
-| 1 | **Thực hiện UAT** với 5–8 người ngoài nhóm | Lộc (TV4) | 3 ngày | Đóng EC-7 — tiêu chí duy nhất còn mở bởi nhóm |
-| 2 | Chạy 76 ca T1/T2 còn "Chưa thực thi" (T1: 43 · T2: 33) | Tài + Ngân | 2 ngày | Đưa EC-2 lên mức đo đầy đủ nhất |
-| 3 | Tự động hoá 27 ca NFR còn lại (20 Fail + 7 chưa chạy) | Mạnh + Lộc | 1 ngày | Bằng chứng máy cho toàn bộ NFR |
-| 4 | Chạy 2 ca tương thích Edge + Safari (`TC-NFR-04-003`, `-004`) | Tài | 0,5 ngày | Đủ 4/4 trình duyệt |
-| 5 | Bàn giao 39 defect cho chủ site kèm khuyến nghị ưu tiên | Mạnh | 1 ngày | Biến phát hiện thành giá trị thực tế |
-| 6 | Chạy demo 1 lần trước buổi bảo vệ | Mạnh | 1 giờ | Chắc chắn script không hỏng do site đổi |
+| 1 | **Thực hiện UAT** với 5–8 người ngoài nhóm (8 ca `UC-01`…`UC-08`) | Lộc (TV4) | 3 ngày | Đóng EC-7 — tiêu chí duy nhất còn mở bằng việc của nhóm |
+| 2 | Chạy 44 ca chức năng còn "Chưa thực thi" (Tài 20 · Mạnh 9 · Lộc 9 · Ngân 6), trong đó 39 ca Critical/High | Tất cả | 2 ngày | Đưa EC-2 lên mức đo đầy đủ 100% |
+| 3 | Tự động hoá 25 ca NFR còn lại (20 Fail + 5 chưa chạy) | Mạnh + Lộc | 1 ngày | Bằng chứng máy cho toàn bộ NFR |
+| 4 | Chạy 2 ca tương thích Safari + Edge (`TC-NFR-04-003`, `-004`) | Tài | 0,5 ngày | Đủ 4/4 trình duyệt |
+| 5 | Bàn giao dossier 46 defect cho chủ site kèm khuyến nghị ưu tiên | Mạnh | 1 ngày | Biến phát hiện thành giá trị thực tế |
+| 6 | Re-test `DEF-028` cần SĐT khách hàng thật | Nhóm (cần phép chủ site) | 0,5 ngày | Xác nhận lại mức độ lộ PII |
+| 7 | Chạy demo 1 lần trước buổi bảo vệ | Mạnh | 1 giờ | Chắc chắn script không hỏng do site đổi |
 
 ---
 

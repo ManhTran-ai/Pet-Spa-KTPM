@@ -4,10 +4,10 @@ Căn cứ: TP-01 §5.2 · Nguồn số liệu: `docs/`, `reports/`
 
 | Mã | Tiêu chí | Kết quả | Trạng thái | Nguồn |
 | --- | --- | --- | --- | --- |
-| EC-1 | 100% yêu cầu Must có ít nhất 1 test case | 40/40 yêu cầu Must đã phủ | PASS | docs/rtm.csv, docs/requirements.csv |
-| EC-2 | 100% test case Critical/High đã thực thi, tỷ lệ Pass ≥ 95% | Critical/High đã thực thi 104/203 (51.2%), Pass 87.5% trong nhóm này; toàn bộ 114 ca đã chạy, Pass 83.3% | FAIL | reports/execution-log.csv, docs/testcases/*.csv |
-| EC-3 | 0 lỗi Critical/High còn mở, mọi lỗi đi qua đủ vòng đời | 3 lỗi Critical/High đang mở trong tổng 28 lỗi | FAIL | docs/defects/defects.csv |
-| EC-4 | Mỗi hệ thống có ít nhất 1 bộ E2E tự động chạy được và xanh | 23 test case tự động Pass; 3/3 hệ thống có bộ E2E xanh | PASS | reports/execution-log.csv, tests/e2e/ |
+| EC-1 | 100% yêu cầu Must có ít nhất 1 test case | 41/41 yêu cầu Must đã phủ | PASS | docs/rtm.csv, docs/requirements.csv |
+| EC-2 | 100% test case Critical/High đã thực thi, tỷ lệ Pass ≥ 95% | Critical/High: 168/207 đã thực thi (81.2%), Pass 81.5% · toàn bộ ca đã chạy: 186 | FAIL | docs/testcases/*.csv, reports/execution-log.csv |
+| EC-3 | 0 lỗi Critical/High còn mở, mọi lỗi đi qua đủ vòng đời | 18 lỗi Critical/High đang mở trong tổng 46 lỗi | FAIL | docs/defects/defects.csv |
+| EC-4 | Mỗi hệ thống có ít nhất 1 bộ E2E tự động chạy được và xanh | 35 test case tự động Pass · theo hệ thống: T1=3, T2=18, T3=5 | PASS | reports/execution-log.csv, tests/e2e/ |
 | EC-5 | NFR-01 đạt: điểm Lighthouse Performance (mobile) ≥ 70 trên cả 3 site | điểm thấp nhất 3 | FAIL | reports/raw/lighthouse-summary.csv |
 | EC-6 | NFR-02 đạt: không có phát hiện bảo mật mức Critical/High | 1 phát hiện axe-core mức critical; thiếu 14/15 header bảo mật (chỉ 1/3 site có ít nhất 1 header); TLS hợp lệ 3/3 site; lộ cookie phiên 0/3 site; rò rỉ khoá API/chuỗi kết nối 1/3 site | FAIL | reports/raw/axe-summary.csv, reports/raw/security-summary.csv |
 | EC-7 | UAT không có phản hồi chặn | HUMAN-PENDING — báo cáo UAT đã có nhưng chưa thực thi | FAIL | reports/uat-report.md |

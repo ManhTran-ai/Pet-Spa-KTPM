@@ -13,7 +13,7 @@ Mã tài liệu: RTM-01 · Phiên bản 1.0 · Ngày 8, sau Technical Review thi
 | Tổng số yêu cầu trong SRS-01 | 60 |
 | Yêu cầu có ít nhất 1 test case | 60 (100.0%) |
 | Yêu cầu Must có ít nhất 1 test case | 41/41 (100.0%) |
-| Tổng số test case | 226 |
+| Tổng số test case | 230 |
 | Yêu cầu chưa được phủ | 0 |
 | Test case truy xuất tới yêu cầu không tồn tại trong SRS | 0 |
 | Test case ID bị trùng | 0 |
@@ -34,7 +34,7 @@ Mã tài liệu: RTM-01 · Phiên bản 1.0 · Ngày 8, sau Technical Review thi
 | FR-M2-04 | Tách dịch vụ grooming, nhuộm và dịch vụ giá riêng thành nhóm | T2 | Should | M2 | TC-T2-M2-004; TC-T2-M2-005 | 2 | UC | Ngân, Tài |
 | FR-M2-05 | Nêu rõ gói phổ biến và phụ thu thêm của gói tại nhà | T1 | Should | M2 | TC-T1-M2-005; TC-T1-M2-006 | 2 | UC | Mạnh |
 | FR-M2-06 | Phân biệt rõ dịch vụ dành cho chó và dịch vụ dành cho mèo | T3 | Should | M2 | TC-T3-M2-008 | 1 | UC | Ngân |
-| FR-M2-07 | Không niêm yết dịch vụ mà hệ thống không thực hiện được | T1, T2, T3 | Should | M2 | TC-T2-M2-003; TC-T3-M2-009 | 2 | UC | Lộc |
+| FR-M2-07 | Không niêm yết dịch vụ mà hệ thống không thực hiện được | T1, T2, T3 | Should | M2 | TC-T2-M6-001; TC-T3-M2-009 | 2 | UC | Lộc |
 | FR-M3-01 | Công bố bảng giá theo bậc cân nặng và loài | T1, T2, T3 | Must | M3 | TC-T1-M3-001; TC-T2-M3-001; TC-T3-M3-001 | 3 | UC | Tài, Ngân, Mạnh |
 | FR-M3-02 | Tra bảng giá đúng theo loài và bậc cân nặng được chọn | T1, T2, T3 | Must | M3 | TC-T1-M3-002; TC-T1-M3-003; TC-T1-M3-007; TC-T1-M3-008; TC-T1-M3-009; TC-T1-M3-010; TC-T1-M3-011; TC-T1-M3-012; TC-T1-M3-013; TC-T1-M3-014; TC-T1-M3-015; TC-T1-M3-016; TC-T1-M3-017; TC-T1-M3-018; TC-T2-M3-002; TC-T2-M3-003; TC-T2-M3-011; TC-T2-M3-012; TC-T2-M3-013; TC-T2-M3-014; TC-T2-M3-015; TC-T2-M3-016; TC-T2-M3-017; TC-T2-M3-018; TC-T2-M3-019; TC-T2-M3-020; TC-T2-M3-021; TC-T2-M3-022; TC-T2-M3-023; TC-T2-M3-024; TC-T3-M3-002; TC-T3-M3-003; TC-T3-M3-006; TC-T3-M3-007; TC-T3-M3-008; TC-T3-M3-009; TC-T3-M3-010; TC-T3-M3-011; TC-T3-M3-012; TC-T3-M3-013; TC-T3-M3-014 | 41 | EP, DT, BVA, UC | Tài, Mạnh, Lộc, Ngân |
 | FR-M3-03 | Giá hiển thị được tính tức thì khi chọn đủ loài, cân nặng, dịch vụ | T2 | Must | M3 | TC-T2-M3-004; TC-T2-M3-005; TC-T2-M3-006 | 3 | UC | Ngân |
@@ -48,17 +48,17 @@ Mã tài liệu: RTM-01 · Phiên bản 1.0 · Ngày 8, sau Technical Review thi
 | FR-M4-04 | Cho phép chọn ngày mong muốn trong tương lai | T1, T2 | Must | M4 | TC-T1-M4-003; TC-T2-M4-006 | 2 | EP | Tài, Ngân |
 | FR-M4-05 | Chặn ngày mong muốn nằm quá xa trong tương lai | T2 | Should | M4 | TC-T2-M4-007 | 1 | EP | Ngân |
 | FR-M4-06 | Chọn được loài và cân nặng trước khi xem giá | T1, T2 | Must | M4 | TC-T1-M4-004; TC-T1-M4-005; TC-T1-M4-009; TC-T2-M4-013; TC-T2-M4-014 | 5 | ST | Tài, Mạnh, Lộc |
-| FR-M4-07 | Chọn được dịch vụ trước khi xác nhận | T1, T2, T3 | Must | M4 | TC-T1-M4-006; TC-T1-M4-010; TC-T2-M4-008; TC-T2-M4-015 | 4 | UC, ST | Mạnh, Lộc, Ngân |
-| FR-M4-08 | Cho phép quay lại bước trước mà không mất lựa chọn | T1, T2, T3 | Must | M4 | TC-T1-M4-007; TC-T1-M4-011; TC-T1-M4-012; TC-T2-M4-009; TC-T2-M4-016; TC-T2-M4-017 | 6 | ST | Mạnh, Lộc, Tài |
+| FR-M4-07 | Chọn được dịch vụ trước khi xác nhận | T1, T2, T3 | Must | M4 | TC-T1-M4-006; TC-T1-M4-010; TC-T2-M4-008; TC-T2-M4-015; TC-T3-M4-012; TC-T3-M4-014 | 6 | UC, ST | Mạnh, Lộc, Ngân |
+| FR-M4-08 | Cho phép quay lại bước trước mà không mất lựa chọn | T1, T2, T3 | Must | M4 | TC-T1-M4-007; TC-T1-M4-011; TC-T1-M4-012; TC-T2-M4-009; TC-T2-M4-016; TC-T2-M4-017; TC-T3-M4-011; TC-T3-M4-013; TC-T3-M4-015 | 9 | ST | Mạnh, Lộc, Tài, Ngân |
 | FR-M4-09 | Hiển thị tóm tắt lựa chọn trước khi gửi | T2 | Should | M4 | TC-T2-M4-010 | 1 | UC | Tài |
 | FR-M4-10 | Yêu cầu sự đồng ý về việc liên hệ lại trước khi gửi | T2 | Must | M4 | TC-T2-M4-011 | 1 | UC | Tài |
 | FR-M4-11 | Cho phép đặt lịch ngoài giờ mở cửa | T3 | Should | M4 | TC-T3-M4-005; TC-T3-M4-008 | 2 | EP, UC | Ngân |
-| FR-M4-12 | Không yêu cầu tạo tài khoản để đặt lịch | T1, T2, T3 | Must | M4 | TC-T1-M4-008; TC-T2-M4-012; TC-T3-M4-009; TC-T3-M4-011 | 4 | UC, ST | Mạnh, Tài, Lộc |
+| FR-M4-12 | Không yêu cầu tạo tài khoản để đặt lịch | T1, T2, T3 | Must | M4 | TC-T1-M4-008; TC-T2-M4-012; TC-T3-M4-009 | 3 | UC | Mạnh, Tài, Lộc |
 | FR-M4-13 | Chỉ cho khách đã có hồ sơ đặt lịch trực tuyến, khách mới được hướng dẫn tiếp nhận | T3 | Must | M4 | TC-T3-M4-006; TC-T3-M4-007 | 2 | EP, UC | Ngân |
 | FR-M5-01 | Nêu rõ quy trình từ đặt lịch đến nhận thú cưng | T1, T2, T3 | Must | M5 | TC-T1-M5-001; TC-T2-M5-001; TC-T3-M5-001 | 3 | UC | Tài, Ngân, Mạnh |
 | FR-M5-02 | Công bố thời gian xác nhận lịch | T1, T2 | Must | M5 | TC-T1-M5-002; TC-T2-M5-002 | 2 | UC | Tài, Ngân |
-| FR-M5-03 | Nêu rõ có thể đổi hoặc hủy lịch và điều kiện | T1 | Must | M5 | TC-T1-M5-003; TC-T1-M5-004; TC-T1-M5-005; TC-T1-M5-006 | 4 | UC, DT | Mạnh, Lộc |
-| FR-M5-04 | Nêu rõ chính sách hủy và hoàn tiền | T1, T2, T3 | Must | M5 | TC-T2-M5-003; TC-T2-M5-004; TC-T2-M5-005; TC-T3-M5-002 | 4 | UC, DT | Ngân, Tài, Mạnh |
+| FR-M5-03 | Nêu rõ có thể đổi hoặc hủy lịch và điều kiện | T1 | Must | M5 | TC-T1-M5-003; TC-T1-M5-004; TC-T1-M5-005 | 3 | UC, DT | Mạnh, Lộc |
+| FR-M5-04 | Nêu rõ chính sách hủy và hoàn tiền | T1, T2, T3 | Must | M5 | TC-T1-M5-006; TC-T2-M5-003; TC-T2-M5-004; TC-T2-M5-005; TC-T3-M5-002 | 5 | UC, DT | Lộc, Ngân, Tài, Mạnh |
 | FR-M5-05 | Nêu rõ thời gian nên đặt trước cho từng loại dịch vụ | T2 | Should | M5 | TC-T2-M5-006 | 1 | UC | Lộc |
 | FR-M5-06 | Thông báo khi bị từ chối lịch do ngoài giờ làm việc | T3 | Must | M5 | TC-T3-M5-003; TC-T3-M5-004 | 2 | EP | Ngân |
 | FR-M5-07 | Hiển thị trạng thái hiện tại của tiệm (đang mở/đã đóng) | T3 | Must | M5 | TC-T3-M5-005 | 1 | UC | Lộc |
@@ -87,20 +87,20 @@ Mã tài liệu: RTM-01 · Phiên bản 1.0 · Ngày 8, sau Technical Review thi
 
 | Hệ thống | Số yêu cầu áp dụng | Số yêu cầu đã phủ | Độ phủ | Số test case |
 |---|---|---|---|---|
-| T1 | 43 | 40 | 93.0% | 72 |
+| T1 | 43 | 41 | 95.3% | 72 |
 | T2 | 43 | 43 | 100.0% | 66 |
-| T3 | 35 | 33 | 94.3% | 44 |
+| T3 | 35 | 35 | 100.0% | 48 |
 
 ## 4. Độ phủ theo kỹ thuật thiết kế test
 
 | Kỹ thuật | Số test case |
 |---|---|
-| UC | 78 |
+| UC | 79 |
 | Use case | 37 |
 | BVA | 34 |
 | EP | 25 |
+| ST | 21 |
 | DT | 20 |
-| ST | 18 |
 | Accessibility | 6 |
 | SEO | 6 |
 | Lighthouse | 2 |
@@ -109,8 +109,8 @@ Mã tài liệu: RTM-01 · Phiên bản 1.0 · Ngày 8, sau Technical Review thi
 
 | Ưu tiên | Số test case |
 |---|---|
-| Critical | 129 |
-| High | 74 |
+| Critical | 132 |
+| High | 75 |
 | Medium | 20 |
 | Low | 3 |
 
@@ -122,10 +122,10 @@ Mã tài liệu: RTM-01 · Phiên bản 1.0 · Ngày 8, sau Technical Review thi
 | UC-02 | Tra bảng giá dịch vụ lẻ theo loài và cân nặng | T2 | Giá hiển thị đúng ô trong bảng giá cột Mèo, bậc >3-6kg, dòng Combo Tắm Vệ Sinh | 5-8 người ngoài nhóm | Critical |
 | UC-03 | Đặt lịch giữ chỗ tại spa Mật Pet | T2 | Form được gửi, hiển thị thông báo giữ chỗ thành công và tóm tắt lựa chọn | 5-8 người ngoài nhóm | Critical |
 | UC-04 | Kiểm tra dịch vụ báo giá riêng trước khi đặt | T2 | Hệ thống không hiển thị một con số đơn lẻ, mà hiển thị khoảng hoặc yêu cầu liên hệ | 5-8 người ngoài nhóm | High |
-| UC-05 | Xem quy trình và thời gian xác nhận lịch | T1 | 5-8 người ngoài nhóm | High | Chưa thực thi |
+| UC-05 | Xem quy trình và thời gian xác nhận lịch | T1 | Đọc được quy trình 4 bước và biết lịch được xác nhận trong 5 phút qua Zalo | 5-8 người ngoài nhóm | High |
 | UC-06 | Tra cứu chính sách hủy hoặc đổi lịch | T1 | Tìm thấy điều kiện cụ thể về thời gian và phí, không chỉ nói liên hệ tiệm | 5-8 người ngoài nhóm | High |
 | UC-07 | Tìm kiếm dịch vụ trên Mật Pet | T2 | Danh sách kết quả lọc theo từ khoá, hoa thường cho cùng kết quả, xóa từ khoá không gây lỗi | 5-8 người ngoài nhóm | Medium |
-| UC-08 | Liên hệ tiệm qua kênh khác nhau | T1 | 1. Mở trang liên hệ hoặc footer. 2. Kiểm tra số điện thoại, email, liên kết Zalo hoặc messenger. | Có ít nhất 2 kênh hoạt động, liên kết mở đúng ứng dụng | 5-8 người ngoài nhóm |
+| UC-08 | Liên hệ tiệm qua kênh khác nhau | T1,T2,T3 | Có ít nhất 2 kênh hoạt động, liên kết mở đúng ứng dụng | 5-8 người ngoài nhóm | Medium |
 
 ## 7. Quy tắc bảo trì
 

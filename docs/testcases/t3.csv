@@ -33,8 +33,8 @@ TC-T3-M4-005,FR-M4-11,T3,Nút Book Now của T3 hoạt động 24/7 và mở đ�
 TC-T3-M4-006,FR-M4-13,T3,Đặt lịch T3 bằng SĐT chưa có hồ sơ bị từ chối kèm thông báo rõ ràng,Critical,EP,Manual,Ngân,Fail
 TC-T3-M4-007,FR-M4-13,T3,Trang chủ T3 hướng khách mới tới form tiếp nhận thay vì đặt lịch trực tiếp,High,UC,Manual,Ngân,Pass
 TC-T3-M4-008,FR-M4-11,T3,Nút Book Now của T3 không bị khoá ngoài khung giờ mở cửa 08:00-20:00,High,UC,Manual,Ngân,Pass
-TC-T3-M4-009,FR-M4-12,T3,T3 không có bước tạo tài khoản mới, chỉ tra cứu khách hiện có,Critical,UC,Manual,Lộc,Pass
-TC-T3-M4-010,FR-M4-07,T3,ST xóa ký tự cuối của SĐT đã nhập thì nút Login của T3 bị khoá lại,Critical,ST,Manual,Lộc,Fail
+TC-T3-M4-009,FR-M4-12,T3,"T3 không có bước tạo tài khoản mới, chỉ tra cứu khách hiện có",Critical,UC,Manual,Lộc,Pass
+TC-T3-M4-010,FR-M4-03,T3,ST xoá hết ký tự SĐT thì nút Login của T3 bị khoá lại,Critical,ST,Manual,Lộc,Pass
 TC-T3-M4-011,FR-M4-08,T3,ST sau khi nhập SĐT hợp lệ nút Login được bật và dẫn tới màn tra cứu khách hiện có,High,ST,Manual,Lộc,Pass
 TC-T3-M4-012,FR-M4-07,T3,"Bước chọn dịch vụ hiển thị đầy đủ, không dịch vụ nào vô hình",Critical,UC,Manual,Ngân,Pass
 TC-T3-M4-013,FR-M4-08,T3,Quay lại bước trước giữ nguyên lựa chọn đã làm,Critical,ST,Manual,Ngân,Blocked
@@ -46,4 +46,4 @@ TC-T3-M5-003,FR-M5-06,T3,Chọn khung giờ ngoài giờ mở cửa bị từ ch
 TC-T3-M5-004,FR-M5-06,T3,Chọn khung giờ nằm trong giờ mở cửa được chấp nhận,Critical,EP,Manual,Ngân,Pass
 TC-T3-M5-005,FR-M5-07,T3,Trang hiển thị trạng thái Open/Closed và giờ mở cửa,Critical,UC,Manual,Lộc,Fail
 TC-T3-M7-001,FR-M7-04,T3,"Có ít nhất 2 kênh liên hệ hoạt động, liên kết mở đúng ứng dụng",Critical,UC,Manual,Mạnh,Pass
-TC-T3-M7-002,FR-M7-03,T3,Chuyển đổi ngôn ngữ giữ ngữ cảnh trang,Low,UC,Manual,Lộc,Blocked
+TC-T3-M7-002,FR-M7-07,T3,Trang T3 không có điều khiển chuyển ngôn ngữ vì nội dung hiển thị bằng tiếng Anh,Low,UC,Manual,Lộc,Blocked

@@ -1,0 +1,20 @@
+[
+  {
+    "diaChi": "Móng Cái, Quảng Ninh",
+    "km": 3.5,
+    "coBaoGia": false,
+    "doan": "ĐỊA CHỈ CHI TIẾT\nroute\nKhoảng cách ước tính\n3.5 km\nhome_work\nPhụ thu tận nhà (cố định)\n+ 50.000₫\npayments\nPhí di chuyển (miễn phí ≤ 5km)\nMiễn phí\n"
+  },
+  {
+    "diaChi": "Tuyên Quang",
+    "km": 3.2,
+    "coBaoGia": false,
+    "doan": "ĐỊA CHỈ CHI TIẾT\nroute\nKhoảng cách ước tính\n3.2 km\nhome_work\nPhụ thu tận nhà (cố định)\n+ 50.000₫\npayments\nPhí di chuyển (miễn phí ≤ 5km)\nMiễn phí\n"
+  },
+  {
+    "diaChi": "Côn Đảo",
+    "km": 15,
+    "coBaoGia": false,
+    "doan": "ĐỊA CHỈ CHI TIẾT\nroute\nKhoảng cách ước tính\n15 km\nhome_work\nPhụ thu tận nhà (cố định)\n+ 50.000₫\npayments\nPhí di chuyển\n+ 80.000₫\n"
+  }
+]

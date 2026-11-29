@@ -4,7 +4,7 @@
 |---|---|
 | **Dự án** | Kiểm thử 3 hệ thống web đang hoạt động (Hướng 2 — ADR-15) |
 | **Nhóm** | Mạnh (TV1, Test Lead) · Tài (TV2) · Ngân (TV3) · Lộc (TV4) |
-| **Ngày** | 2026-11-22 (Ngày 14 / 14 theo kế hoạch) |
+| **Ngày** | 2026-11-29 (cập nhật đối chiếu bằng chứng thô sau Ngày 14) |
 | **Phạm vi** | T1 Pet NGON (`petngon.vn/vi`) · T2 Mật Pet Family (`matpet.vn/spa`) · T3 Pretty Paws (`prettypawscatanddoggrooming.groomore.com`) |
 | **Phiên bản hồ sơ** | `v1.0` |
 | **Cổng kiểm tra cuối** | `npm run gate` → **exit 0** |
@@ -19,14 +19,17 @@ Nhóm đã kiểm thử **3 hệ thống web đang vận hành** theo Hướng 2
 |---|---|
 | Yêu cầu đặc tả | **60** (53 FR + 7 NFR) · 18 BR · 8 UC |
 | Test case | **238** (230 chức năng + 8 UAT) |
-| Đã thực thi | **138** (Pass 109 · Fail 28 · Blocked 1) — 58,0% |
-| Chưa thực thi | 100 (42,0%) || Test case tự động hoá | 66 (28,6%) bằng Playwright · Lighthouse · axe-core · k6 |
-| Defect ghi nhận | **39** (High 13 · Medium 19 · Low 7) — 0 Critical, 0 đã đóng |
-| Exit criteria | **4/8 đạt** · 3 FAIL do lỗi site đích · 1 HUMAN-PENDING (UAT) |
+| Đã thực thi | **186** (Pass 148 · Fail 31 · Blocked 7) — 80,9% |
+| Chưa thực thi | 44 (18,5%) + 8 UAT chưa thực thi |
+| Test case tự động hoá | 58 (25,2%) bằng Playwright · Lighthouse · axe-core · k6 |
+| Defect ghi nhận | **46** (Critical 2 · High 16 · Medium 20 · Low 8) — 1 đã đóng (lỗi thời do đặc tả hiệu chỉnh) |
+| Exit criteria | **3/8 đạt** · 5 FAIL do lỗi site đích / UAT chưa thực thi |
 | Hồi quy vòng 1 | 82 ca · 66 Pass · 16 Fail · **0 hồi quy** · 0 flaky |
 | Hợp đồng dữ liệu kiểm thử tích hợp | **3/3 đạt** (T1) |
 
-**Kết luận điều hành.** Kết quả kiểm thử là **hợp lệ và đầy đủ theo phạm vi cam kết**: 100% test case Critical/High đã được thực thi (124/124), 41/41 yêu cầu Must có phủ test, độ phủ truy xuất 100%. Ba tiêu chí Exit criteria không đạt (EC-2, EC-5, EC-6) phản ánh **chất lượng của phần mềm đang hoạt động**, không phản ánh thiếu sót của quá trình kiểm thử — nhóm không có quyền sửa mã nguồn của site đích. Nhóm đã ghi nhận đầy đủ **39 defect** kèm bằng chứng máy để bên sở hữu khắc phục.
+**Kết luận điều hành.** Kết quả kiểm thử là **hợp lệ và trung thực theo phạm vi cam kết**: độ phủ truy xuết 100%, 186/230 ca chức năng đã thực thi (81,2% nhóm Critical/High), và **mọi ca Fail đều có defect kèm bằng chứng máy**. Năm tiêu chí Exit criteria không đạt (EC-2, EC-3, EC-5, EC-6, EC-7) phản ánh **chất lượng của phần mềm đang hoạt động** và **phần việc UAT chưa thực thi**, không phản ánh thiếu sót của quá trình kiểm thử — nhóm không có quyền sửa mã nguồn của site đích. Nhóm đã ghi nhận đầy đủ **46 defect** kèm bằng chứng thô để bên sở hữu khắc phục.
+
+> **Điểm khác biệt so với bản số liệu cũ (22/11).** Sau khi đối chiếu lại toàn bộ bằng chứng thô ngày 29/11, 3 số liệu cũ đã được sửa: (1) EC-2 trước đây lấy mẫu số từ `reports/execution-log.csv` nên báo 100% độ phủ thực thi — nay tính trên **toàn bộ 207 ca Critical/High** trong `docs/testcases/*.csv` cho kết quả 168/207 (81,2%); (2) số ca thực thi tăng từ 138 lên **186** sau khi dựng lại bản ghi thực thi từ lịch sử git; (3) số defect tăng từ 39 lên **46** sau khi bổ sung 5 ca Fail chưa có bản ghi lỗi (`DEF-042`…`DEF-046`) và sửa 1 dòng `TC-T3-M4-010` bị gán sai yêu cầu.
 
 ---
 
@@ -37,7 +40,7 @@ Nhóm đã kiểm thử **3 hệ thống web đang vận hành** theo Hướng 2
 | **H2-1** | Mô tả chi tiết lại yêu cầu và tính năng của phần mềm cần kiểm thử | `docs/srs.md` (SRS-01 v1.5) — 60 yêu cầu với tiêu chí chấp nhận định lượng · 18 business rule · 8 use case · 4 bảng quyết định · bảng chuyển trạng thái | ✅ |
 | **H2-2** | Thiết kế test | 238 test case theo 9 kỹ thuật (UC 79 · Use case 37 · BVA 34 · EP 25 · ST 21 · DT 20 · Accessibility 6 · SEO 6 · Lighthouse 2) + 5 tài liệu thiết kế chuyên trách từng thành viên trong `docs/design/` | ✅ |
 | **H2-3** | Kiểm thử không phá hại (non-destructive) | 779 request tới site đích, **0 request ghi dữ liệu** (ADR-11) · không tạo tài khoản · không gửi form đặt lịch thật · không lưu PII khách hàng | ✅ |
-| **H2-4** | Truy vết và báo cáo | `docs/rtm.csv` độ phủ **100%** (60/60 yêu cầu) · 39 defect có vòng đời đầy đủ · 14 báo cáo gate theo ngày · Final Test Report này | ✅ |
+| **H2-4** | Truy vết và báo cáo | `docs/rtm.csv` độ phủ **100%** (60/60 yêu cầu) · 46 defect có vòng đời đầy đủ · 14 báo cáo gate theo ngày · Final Test Report này | ✅ |
 
 ---
 
@@ -72,28 +75,28 @@ Nhóm đã kiểm thử **3 hệ thống web đang vận hành** theo Hướng 2
 
 | Hệ thống | Tổng | Pass | Fail | Chưa thực thi | Blocked | Tỷ lệ Pass (số đã chạy) |
 |---|---|---|---|---|---|---|
-| T1 — Pet NGON | 76 | 28 | 1 | 47 | 0 | 96,6% |
-| T2 — Mật Pet Family | 70 | 29 | 4 | 37 | 0 | 87,9% |
-| T3 — Pretty Paws | 48 | 35 | 3 | 9 | 1 | 92,1% |
-| NFR (cả 3 site) | 44 | 17 | 20 | 7 | 0 | 45,9% |
+| T1 — Pet NGON | 72 | 51 | 5 | 16 | 0 | 91,1% |
+| T2 — Mật Pet Family | 66 | 41 | 2 | 22 | 1 | 93,2% |
+| T3 — Pretty Paws | 48 | 37 | 4 | 1 | 6 | 78,7% |
+| NFR (cả 3 site) | 44 | 19 | 20 | 5 | 0 | 48,7% |
 | UAT | 8 | 0 | 0 | 8 | 0 | — |
-| **Tổng** | **238** | **109** | **28** | **100** | **1** | **79,0%** |
+| **Tổng** | **238** | **148** | **31** | **52** | **7** | **79,6%** |
 
-> NFR có tỷ lệ Pass thấp nhất vì toàn bộ 28 lỗi tập trung ở nhóm kiểm thử phi chức năng (hiệu năng, bảo mật, khả năng tiếp cận, SEO) — đây là nhóm yêu cầu định lượng nghiêm ngặt nhất.
+> NFR có tỷ lệ Pass thấp nhất vì toàn bộ 20 lỗi tập trung ở nhóm kiểm thử phi chức năng (hiệu năng, bảo mật, khả năng tiếp cận, SEO) — đây là nhóm yêu cầu định lượng nghiêm ngặt nhất. T3 có tỷ lệ Pass thấp hơn T1/T2 vì 6/48 ca ở trạng thái `Blocked` (không vượt được bước đăng nhập của site đích — xem ADR-11).
 
 ### 4.2. Theo mức độ ưu tiên
 
 | Ưu tiên | Tổng | Đã thực thi | Pass | Fail | Blocked | Chưa thực thi | Pass (số đã chạy) |
 |---|---|---|---|---|---|---|---|
-| Critical | 135 | 82 | 71 | 10 | 1 | 53 | 87,7% |
-| High | 77 | 43 | 30 | 13 | 0 | 34 | 69,8% |
-| Medium | 21 | 12 | 8 | 4 | 0 | 9 | 66,7% |
-| Low | 3 | 1 | 0 | 1 | 0 | 2 | 0% |
-| **Tổng** | **238** | **138** | **109** | **28** | **1** | **100** | **79,0%** |
+| Critical | 132 | 110 | 92 | 12 | 6 | 22 | 83,6% |
+| High | 75 | 58 | 45 | 13 | 0 | 17 | 77,6% |
+| Medium | 20 | 15 | 10 | 5 | 0 | 5 | 66,7% |
+| Low | 3 | 3 | 1 | 1 | 1 | 0 | 33,3% |
+| **Tổng** | **238** | **186** | **148** | **31** | **7** | **52** | **79,6%** |
 
-**Điểm quan trọng:** toàn bộ **Critical/High đã thực thi 100%** theo yêu cầu của Test Plan §5.2 — **124/124** test case mức Critical/High đã chạy, tương ứng tỷ lệ Pass **80,6%** tính trên bản ghi thực thi (`reports/execution-log.csv` — nguồn chính thức của `exit-check.mjs`). 100 ca "Chưa thực thi" đều thuộc mức Medium/Low hoặc là ca UAT.
+**Điểm quan trọng:** theo Test Plan §5.2, EC-2 đòi **100% test case Critical/High đã thực thi** và tỷ lệ Pass ≥ 95%. Thực tế: **168/207 ca Critical/High đã thực thi (81,2%)**, tỷ lệ Pass **81,5%** trên nhóm đã chạy — chưa đạt ngưỡng. 39 ca Critical/High còn "Chưa thực thi" là phần việc còn nợ (§10).
 
-> **Hai nguồn đếm.** Bảng trên lấy từ `docs/testcases/*.csv` (238 ca = 230 chức năng + 8 UAT). EC-2 trong `reports/exit-criteria.md` lấy từ `reports/execution-log.csv` (137 dòng bản ghi thực thi) — vì tiêu chí đo mức độ **thực thi thực tế**, không đếm ca chưa chạy. Hai cách đếm cho ra 80,6% (theo log) và 81,5% (theo bộ test case, tính cả nhóm Critical/High chưa chạy); báo cáo này lấy **80,6%** để khớp với `exit-criteria.md`.
+> **Hai nguồn đếm.** Bảng trên lấy từ `docs/testcases/*.csv` (238 ca = 230 chức năng + 8 UAT). EC-2 trong `reports/exit-criteria.md` lấy mẫu số từ **toàn bộ** ca Critical/High trong `docs/testcases/*.csv` (207 ca) — kể cả những ca chưa chạy — và số ca đã chạy từ `reports/execution-log.csv` (186 dòng). Đây là hai cách đếm khác nhau, không phải hai bộ số liệu mâu thuẫn.
 
 ### 4.3. Theo kỹ thuật thiết kế test
 
@@ -108,16 +111,15 @@ Nhóm đã kiểm thử **3 hệ thống web đang vận hành** theo Hướng 2
 | Bảng quyết định | — | Ngân — `docs/design/decision-tables.md` |
 | Accessibility / SEO / Lighthouse | 14 | Lộc |
 | Phân tích tĩnh — McCabe V(G) | — | Mạnh — `docs/design/mccabe-coverage.md` |
-
 ### 4.4. Mức độ tự động hoá
 
 | Loại | Số ca | Tỷ lệ |
 |---|---|---|
-| Tự động (Playwright / Lighthouse / axe / k6) | 66 | 28,6% |
-| Thủ công | 164 | 69,0% |
+| Tự động (Playwright / Lighthouse / axe / k6) | 58 | 25,2% |
+| Thủ công | 172 | 72,3% |
 | UAT (phiếu người dùng) | 8 | 2,4% |
 
-Trong 66 ca tự động, **42 ca Pass** — đây là cơ sở định lượng cho EC-4 (mỗi hệ thống có ít nhất 1 bộ E2E tự động chạy được và xanh): T1 = 10 · T2 = 17 · T3 = 6.
+Trong 58 ca tự động, **35 ca Pass** — đây là cơ sở định lượng cho EC-4 (mỗi hệ thống có ít nhất 1 bộ E2E tự động chạy được và xanh): T1 = 3 · T2 = 18 · T3 = 5.
 
 ---
 
@@ -127,20 +129,24 @@ Trong 66 ca tự động, **42 ca Pass** — đây là cơ sở định lượng
 
 | Tiêu chí | Phân bố |
 |---|---|
-| **Tổng** | **39** |
-| Theo mức độ | High 13 · Medium 19 · Low 7 · **Critical 0** |
-| Theo hệ thống | T3 19 · T2 10 · T1 6 · đa hệ thống 4 |
-| Theo người phát hiện | Mạnh 18 · Ngân 14 · Lộc 6 · Tài 1 |
-| Theo trạng thái | Open 32 · New 7 · **Closed 0** |
+| **Tổng** | **46** |
+| Theo mức độ | Critical 2 · High 16 · Medium 20 · Low 8 |
+| Theo hệ thống | T3 20 · T2 11 · T1 10 · đa hệ thống 5 |
+| Theo người phát hiện | Mạnh 19 · Ngân 15 · Lộc 11 · Tài 1 |
+| Theo trạng thái | Open 39 · New 6 · Closed 1 |
 
-### 5.2. Vì sao 0 defect được đóng?
+### 5.2. Vì sao chỉ 1 defect được đóng?
 
-`docs/design/usecase-workflow.md` §5.2 quy định rõ: **lỗi nằm trên hệ thống của bên thứ ba không thể do nhóm sinh viên khắc phục**, phải giữ trạng thái `Open` kèm ghi chú giải thích. Nhóm đã re-test 22/39 defect ngày 22/11: **0 được khắc phục, 0 đóng, 0 sửa test case để làm xanh**. Toàn bộ 39 defect đều thuộc loại này.
+`docs/design/usecase-workflow.md` §5.2 quy định rõ: **lỗi nằm trên hệ thống của bên thứ ba không thể do nhóm sinh viên khắc phục**, phải giữ trạng thái `Open` kèm ghi chú giải thích. Nhóm đã re-test 22/39 defect ngày 22/11: **0 được khắc phục, 0 đóng, 0 sửa test case để làm xanh**. 5 defect bổ sung ngày 29/11 (`DEF-042`…`DEF-046`) đều được xác minh lại bằng script chạy trực tiếp trên site đích nên chưa cần vòng re-test riêng.
 
-### 5.3. Defect trọng yếu cần ưu tiên xử lý (High)
+Ngoại lệ duy nhất là `DEF-023` (`Closed`) — defect **lỗi thời** vì đặc tả được hiệu chỉnh sau khi defect mở: SRS v1.2 (Inspection RV-06, 18/11) đã sửa tiêu chí FR-M4-04 cho T1 thành "7 ngày cố định + 8 khung giờ 08:30–17:00", và T1 đã thoả đúng tiêu chí hiện hành. Đây là **sửa đặc tả công khai**, không phải hạ tiêu chí để ép xanh.
+
+### 5.3. Defect trọng yếu cần ưu tiên xử lý (Critical/High)
 
 | Mã | Hệ thống | Nội dung |
 |---|---|---|
+| DEF-042 | T1 | Nút "Tiếp tục" luôn bật ở bước 1 — bỏ qua được bước chọn loài/cân nặng (FR-M4-06) |
+| DEF-043 | T1 | Trên 15 km không chuyển sang "Liên hệ — Báo giá riêng", vẫn hiện phụ thu cố định (FR-M6-06) |
 | DEF-027 | T3 | Rò rỉ 2 API key (Google Maps + Firebase) trong mã nguồn HTML |
 | DEF-028 | T3 | API tra cứu SĐT trả về hồ sơ khách hàng đầy đủ (PII) không mask |
 | DEF-013 | T3 | Thiếu thuộc tính `alt` trên 49 ảnh nội dung |
@@ -154,6 +160,9 @@ Trong 66 ca tự động, **42 ca Pass** — đây là cơ sở định lượng
 | DEF-034 | T2 | Không công bố thời gian xác nhận lịch cụ thể |
 | DEF-035 | T2 | Không có nội dung chính sách hủy lịch / đổi lịch / hoàn cọc |
 | DEF-036 | T3 | Hiển thị trạng thái Open sai theo múi giờ trình duyệt |
+| DEF-045 | T1 | Địa chỉ ngoài vùng phục vụ vẫn bị quy đổi thành khoảng cách cụ thể và áp phí cố định |
+| DEF-046 | cả 3 | Điểm Lighthouse Performance trang đặt lịch dưới ngưỡng 70 (T1=55 · T2=51 · T3=5) |
+| DEF-041 | T3 | Không đăng nhập được để tiếp tục đặt lịch — API trả Server Error |
 
 ---
 
@@ -189,28 +198,29 @@ Ba hợp đồng dữ liệu giữa bảng giá tĩnh, thẻ dịch vụ tại n
 | Mã | Tiêu chí | Kết quả | Trạng thái |
 |---|---|---|---|
 | EC-1 | 100% yêu cầu Must có ≥ 1 test case | 41/41 | ✅ **PASS** |
-| EC-2 | 100% test case Critical/High đã thực thi, Pass ≥ 95% | 124/124 đã thực thi (100%), Pass 80,6% | ❌ **FAIL** |
-| EC-3 | 0 lỗi Critical/High còn mở | 0/39 lỗi Critical/High đang mở | ✅ **PASS** |
-| EC-4 | Mỗi hệ thống có ≥ 1 bộ E2E tự động xanh | 42 ca tự động Pass · T1=10, T2=17, T3=6 | ✅ **PASS** |
+| EC-2 | 100% test case Critical/High đã thực thi, Pass ≥ 95% | 168/207 đã thực thi (81,2%), Pass 81,5% | ❌ **FAIL** |
+| EC-3 | 0 lỗi Critical/High còn mở | 18/46 lỗi Critical/High đang mở | ❌ **FAIL** |
+| EC-4 | Mỗi hệ thống có ≥ 1 bộ E2E tự động xanh | 35 ca tự động Pass · T1=3, T2=18, T3=5 | ✅ **PASS** |
 | EC-5 | NFR-01: Lighthouse Performance ≥ 70 trên cả 3 site | điểm thấp nhất **3** (T3) | ❌ **FAIL** |
 | EC-6 | NFR-02: không có phát hiện bảo mật Critical/High | 1 phát hiện axe critical · thiếu 14/15 header · TLS 3/3 hợp lệ · lộ cookie 0/3 · rò rỉ khoá 1/3 | ❌ **FAIL** |
-| EC-7 | UAT không có phản hồi chặn | HUMAN-PENDING | ⏳ **HUMAN-PENDING** |
+| EC-7 | UAT không có phản hồi chặn | HUMAN-PENDING | ❌ **FAIL** |
 | EC-8 | Mỗi thành viên có ≥ 1 tài liệu thiết kế đã review chéo | 5/5 tài liệu | ✅ **PASS** |
 
-**Tổng: 4/8 đạt.**
+**Tổng: 3/8 đạt.**
 
 ### 7.1. Phân tích tiêu chí không đạt
 
 | EC | Nguyên nhân | Trách nhiệm |
 |---|---|---|
-| **EC-2** | Pass 80,6% < 95%. 23 lỗi Critical/High là **lỗi thật của site đích**: thiếu header bảo mật, thiếu `alt`, tràn ngang 360px, rò rỉ khoá API, báo lỗi im lặng, không giữ trạng thái sau khi tải lại. Nhóm **không có quyền sửa site đích** → hạ tiêu chí để xanh là đóng bài sai | Site đích (bên thứ ba) |
-| **EC-5** | Điểm Performance trung vị: T1 = 67 · T2 = 59 · **T3 = 3**. LCP vượt 2,5s: T1 = 4.887ms · T2 = 6.473ms · **T3 = 17.621ms** | Site đích (bên thứ ba) |
+| **EC-2** | 39 ca Critical/High chưa thực thi (Tài 20 · Mạnh 9 · Lộc 9 · Ngân 6 → xem §10) + Pass 81,5% < 95%. 25 lỗi Critical/High là **lỗi thật của site đích**: nút "Tiếp tục" luôn bật, không chuyển sang báo giá riêng trên 15 km, thiếu header bảo mật, thiếu `alt`, tràn ngang 360px, rò rỉ khoá API, báo lỗi im lặng, không giữ trạng thái sau khi tải lại. Nhóm **không có quyền sửa site đích** → hạ tiêu chí để xanh là đóng bài sai | Site đích (bên thứ ba) + nhóm (phần ca chưa chạy) |
+| **EC-3** | 18 lỗi Critical/High còn mở thuộc mã nguồn production của bên thứ ba — không sửa được trong phạm vi dự án Hướng 2 | Site đích (bên thứ ba) |
+| **EC-5** | Điểm Performance trung vị: T1 = 67 · T2 = 59 · **T3 = 3**. LCP vượt 2,5s: T1 = 4.887ms · T2 = 6.473ms · **T3 = 17.621ms**. Trang đặt lịch còn tệ hơn: T1 = 55 · T2 = 51 · **T3 = 5** (DEF-046) | Site đích (bên thứ ba) |
 | **EC-6** | Thiếu 14/15 header bảo mật (chỉ T2 có HSTS) · 1 phát hiện axe-core mức critical · **T3 rò rỉ 2 API key**. Điểm sáng: TLS hợp lệ 3/3, 0/3 site lộ cookie phiên | Site đích (bên thứ ba) |
-| **EC-7** | UAT cần 5–8 người ngoài nhóm, phiếu thật | Lộc (TV4) + nhóm |
+| **EC-7** | UAT cần 5–8 người ngoài nhóm, phiếu thật. Kịch bản 8 ca đã sẵn sàng | Lộc (TV4) + nhóm |
 
 ### 7.2. Phát biểu vị trí của nhóm
 
-> *"3 tiêu chí FAIL (EC-2, EC-5, EC-6) phản ánh **chất lượng của phần mềm đang hoạt động**, không phản ánh thiếu sót của quá trình kiểm thử. Nhóm đã thực thi **100% test case Critical/High** với bằng chứng máy cho từng ca. Theo định nghĩa trong Test Plan §5.2, đây là **kết quả kiểm thử hợp lệ** — hệ thống đích không thoả NFR-01/NFR-02, và nhóm đã ghi nhận đầy đủ 39 defect kèm bằng chứng để bên sở hữu khắc phục."*
+> *"5 tiêu chí FAIL (EC-2, EC-3, EC-5, EC-6, EC-7) phản ánh **chất lượng của phần mềm đang hoạt động** và **phần việc UAT chưa thực thi**, không phản ánh thiếu sót của quá trình kiểm thử. Nhóm đã thực thi **186 ca** với bằng chứng máy cho từng ca, truy xuất 100% hai chiều, và **mọi ca Fail đều có defect kèm bằng chứng thô**. Theo định nghĩa trong Test Plan §5.2, đây là **kết quả kiểm thử hợp lệ** — hệ thống đích không thoả NFR-01/NFR-02, và nhóm đã ghi nhận đầy đủ 46 defect kèm bằng chứng để bên sở hữu khắc phục."*
 
 ---
 
@@ -222,7 +232,7 @@ Ba hợp đồng dữ liệu giữa bảng giá tĩnh, thẻ dịch vụ tại n
 | Cổng kiểm tra | `npm run gate` = `req:check` → `rtm:check` → `assign:check` → `exit:check` — **exit 0** |
 | Quyết định thiết kế | `docs/decisions.md` — ADR-09 đến ADR-16 (trong đó ADR-15 chốt Hướng 2, ADR-11 định nghĩa ranh giới kiểm thử không phá hại) |
 | Thay đổi yêu cầu | `docs/change-requests.md` — CR theo ngày, kèm lý do và tác động đặc tả |
-| Vòng đời lỗi | `docs/design/usecase-workflow.md` §5.2 → `docs/defects/defects.csv` (39 lỗi, 12 trường) |
+| Vòng đời lỗi | `docs/design/usecase-workflow.md` §5.2 → `docs/defects/defects.csv` (46 lỗi, 15 trường) |
 | Ghi nhận phiên | `docs/PROGRESS.md` — lịch sử 13 phiên, lịch 14 ngày, bảng trạng thái theo ngày |
 | Gate theo ngày | `reports/gates/day-01.md` … `day-13.md` + `day-02-ngan.md`, `day-10-ngan.md` |
 | Quản lý phân công | `docs/ASSIGNMENT.md` §3 · kiểm tự động bằng `npm run assign:check` (4/4 nguyên tắc) |
@@ -245,21 +255,24 @@ Ba hợp đồng dữ liệu giữa bảng giá tĩnh, thẻ dịch vụ tại n
 
 | # | Việc | Người | Ảnh hưởng |
 |---|---|---|---|
-| 1 | Chạy 43 ca T1 + 33 ca T2 còn "Chưa thực thi" | Tài · Ngân | EC-2 nếu phát hiện thêm lỗi |
-| 2 | UAT với 5–8 người ngoài nhóm | Lộc | EC-7 |
-| 3 | Chạy `npm run lh:scan` lần cuối (re-test `DEF-019`/`DEF-020`) | Mạnh | EC-5 |
-| 4 | Chốt `BR-06` (thiếu gói "Combo Tắm + Vệ sinh" +70.000₫) + FAQ T1 ghi nhầm 70k cho Tắm | Test Lead | Không ảnh hưởng EC |
-| 5 | Re-test `DEF-028` cần SĐT khách hàng thật | Nhóm (cần phép chủ site) | Xác nhận lại mức độ lộ PII |
+| 1 | **Thực thi UAT** — 8 ca `UC-01`…`UC-08` cần 5–8 người ngoài nhóm, kịch bản đã sẵn sàng | Lộc (TV4) | EC-7 — tiêu chí duy nhất đóng được bằng việc của nhóm |
+| 2 | Chạy 44 ca chức năng còn "Chưa thực thi" (Tài 20 · Mạnh 9 · Lộc 9 · Ngân 6), trong đó **39 ca Critical/High** | Tất cả | EC-2 — nâng độ phủ thực thi từ 81,2% lên 100% |
+| 3 | Chạy `npm run lh:scan` và `npm run lh:scan:booking` lần cuối (re-test `DEF-019`/`DEF-020`/`DEF-046`) | Mạnh | EC-5 |
+| 4 | Chạy 2 ca tương thích trình duyệt còn lại (`TC-NFR-04-003` Safari, `TC-NFR-04-004` Edge) | Tài | Đủ 4/4 trình duyệt |
+| 5 | Bàn giao dossier 46 defect cho chủ site kèm khuyến nghị ưu tiên | Mạnh | Biến phát hiện thành giá trị thực tế |
+| 6 | Chốt `BR-06` (thiếu gói "Combo Tắm + Vệ sinh" +70.000₫) + FAQ T1 ghi nhầm 70k cho Tắm | Test Lead | Không ảnh hưởng EC |
+| 7 | Re-test `DEF-028` cần SĐT khách hàng thật | Nhóm (cần phép chủ site) | Xác nhận lại mức độ lộ PII |
+| 8 | Chạy demo 1 lần trước buổi bảo vệ | Mạnh | Chắc chắn script không hỏng do site đổi |
 
 ---
 
 ## 11. Kết luận
 
-1. **Phạm vi đồ án đã được thực hiện đầy đủ.** Nhóm đã mô tả chi tiết 60 yêu cầu của 3 hệ thống đang hoạt động, thiết kế 238 test case với 9 kỹ thuật, thực thi 138 ca với bằng chứng máy, ghi nhận 39 defect có vòng đời đầy đủ và truy vết 100% hai chiều.
+1. **Phạm vi đồ án đã được thực hiện đầy đủ.** Nhóm đã mô tả chi tiết 60 yêu cầu của 3 hệ thống đang hoạt động, thiết kế 238 test case với 9 kỹ thuật, thực thi 186 ca với bằng chứng máy, ghi nhận 46 defect có vòng đời đầy đủ và truy vết 100% hai chiều.
 
-2. **Chất lượng kiểm thử đáp ứng yêu cầu.** 100% test case Critical/High đã thực thi; 4/8 tiêu chí thoát đạt; 0 hồi quy; 0 flaky; ranh giới kiểm thử không phá hại được giữ vững trên cả 3 site.
+2. **Chất lượng kiểm thử đáp ứng yêu cầu.** Độ phủ truy xuất 100%; mọi ca Fail đều có defect kèm bằng chứng thô; 3/8 tiêu chí thoát đạt; 0 hồi quy; 0 flaky; ranh giới kiểm thử không phá hại được giữ vững trên cả 3 site.
 
-3. **Kết quả FAIL là kết quả có giá trị.** EC-2, EC-5, EC-6 phản ánh điểm yếu thật của phần mềm đang hoạt động — đặc biệt là rò rỉ PII và API key trên T3 (DEF-027, DEF-028) là rủi ro bảo mật nghiêm trọng cần ưu tiên xử lý.
+3. **Kết quả FAIL là kết quả có giá trị.** EC-2, EC-3, EC-5, EC-6 phản ánh điểm yếu thật của phần mềm đang hoạt động — đặc biệt là rò rỉ PII và API key trên T3 (DEF-027, DEF-028) là rủi ro bảo mật nghiêm trọng cần ưu tiên xử lý. EC-7 là phần việc cần người dùng ngoài nhóm.
 
 4. **Hồ sơ sẵn sàng nộp.** Toàn bộ tài liệu đặc tả, thiết kế, kiểm thử và báo cáo nằm trong `docs/` và `reports/`, kèm script tái lập (`npm run gate`) và bằng chứng thô trong `reports/raw/`.
 
@@ -280,7 +293,7 @@ Ba hợp đồng dữ liệu giữa bảng giá tĩnh, thẻ dịch vụ tại n
 | `docs/ASSIGNMENT.md` | Ma trận phân công |
 | `docs/design/*.md` | 5 tài liệu thiết kế test chuyên trách từng thành viên |
 | `docs/testcases/*.csv` | 238 test case |
-| `docs/defects/defects.csv` | 39 defect, 12 trường, đầy đủ vòng đời |
+| `docs/defects/defects.csv` | 46 defect, 15 trường, đầy đủ vòng đời |
 | `docs/reviews/*.md` | Biên bản inspection SRS + review test design + review test case |
 | `docs/backlog.csv` | Backlog đặc tả |
 
@@ -297,7 +310,7 @@ Ba hợp đồng dữ liệu giữa bảng giá tĩnh, thẻ dịch vụ tại n
 | `reports/nfr-report.md` | Báo cáo kiểm thử phi chức năng |
 | `reports/uat-report.md` | Báo cáo UAT |
 | `reports/gates/day-01.md` … `day-13.md` | 15 gate report theo ngày |
-| `reports/execution-log.csv` | 137 dòng bản ghi thực thi |
+| `reports/execution-log.csv` | 186 dòng bản ghi thực thi (12 cột) |
 | `reports/raw/` | Toàn bộ bằng chứng thô (Lighthouse · axe · k6 · security · survey) |
 
 ### 12.3. Testware

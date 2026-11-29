@@ -89,6 +89,8 @@ test.describe('T3 Pretty Paws — M1/M5 Truy cập, liên hệ và trạng thái
 
     // Trạng thái mở/đóng do API giờ mở cửa quyết định nên render sau khung giờ;
     // chờ chính thẻ trạng thái xuất hiện thay vì đọc text một lần.
+    await choTrangThaiXuatHien(page);
+
     const trangThai = drawer.locator('span.text-bold').filter({ hasText: /^(Open|Closed)$/ });
     await expect(trangThai.first()).toBeVisible({ timeout: 20_000 });
 

@@ -42,13 +42,26 @@ async function main() {
   });
 
   // Test Plan §5.2: "100% test case ưu tiên Critical và High đã thực thi; tỷ lệ Pass ≥ 95%".
-  // Tỷ lệ Pass chỉ tính trên tập Critical/High, không tính trên toàn bộ ca đã chạy.
-  const executed = execution.filter((e) => e.Result && e.Result !== 'Chưa thực thi');
-  const criticalHigh = execution.filter((e) => ['Critical', 'High'].includes((e.Priority ?? '').trim()));
-  const chExecuted = criticalHigh.filter((e) => e.Result && e.Result !== 'Chưa thực thi');
-  const chPass = chExecuted.filter((e) => e.Result === 'Pass').length;
+  // Mẫu số phải là TOÀN BỘ ca Critical/High trong bộ test — không phải chỉ những ca
+  // đã xuất hiện trong execution log. Nếu lấy mẫu số từ log thì các ca "Chưa thực thi"
+  // sẽ biến mất và EC-2 luôn báo 100% độ phủ. Nguồn danh sách ca: docs/testcases/*.csv.
+  const testcaseFiles = ['t1.csv', 't2.csv', 't3.csv', 'nfr.csv'];
+  const allTestCases = [];
+  for (const file of testcaseFiles) {
+    const records = await readCsv(path.join(DOCS_DIR, 'testcases', file));
+    for (const record of records) {
+      if (record.TC_ID) allTestCases.push({ ...record, _file: file });
+    }
+  }
+  const isCriticalHigh = (priority) => ['Critical', 'High'].includes((priority ?? '').trim());
+  const isExecuted = (result) => Boolean(result) && result.trim() !== 'Chưa thực thi';
+
+  const criticalHigh = allTestCases.filter((tc) => isCriticalHigh(tc.Priority));
+  const chExecuted = criticalHigh.filter((tc) => isExecuted(tc.Status));
+  const chPass = chExecuted.filter((tc) => tc.Status.trim() === 'Pass').length;
   const chPassRate = chExecuted.length === 0 ? 0 : (chPass / chExecuted.length) * 100;
   const chCoverage = criticalHigh.length === 0 ? 0 : (chExecuted.length / criticalHigh.length) * 100;
+  const executed = execution.filter((e) => isExecuted(e.Result));
   criteria.push({
     id: 'EC-2',
     name: '100% test case Critical/High đã thực thi, tỷ lệ Pass ≥ 95%',
@@ -57,7 +70,7 @@ async function main() {
         ? 'chưa có nhật ký thực thi'
         : `Critical/High: ${chExecuted.length}/${criticalHigh.length} đã thực thi (${chCoverage.toFixed(1)}%), Pass ${chPassRate.toFixed(1)}% · toàn bộ ca đã chạy: ${executed.length}`,
     passed: criticalHigh.length > 0 && chExecuted.length === criticalHigh.length && chPassRate >= 95,
-    source: 'reports/execution-log.csv',
+    source: 'docs/testcases/*.csv, reports/execution-log.csv',
   });
 
   // `docs/defects/defects.csv` dùng tên cột `Severity`/`Status` (viết hoa) — đọc

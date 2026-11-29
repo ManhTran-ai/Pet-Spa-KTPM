@@ -1,0 +1,110 @@
+[
+  {
+    "diaChi": "Côn Đảo, Bà Rịa - Vũng Tàu",
+    "km": 12.4,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (12.4km) + 64.000₫"
+  },
+  {
+    "diaChi": "Phú Quốc, Kiên Giang",
+    "km": 12.8,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (12.8km) + 64.000₫"
+  },
+  {
+    "diaChi": "Côn Đảo",
+    "km": 15,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (15km) + 80.000₫"
+  },
+  {
+    "diaChi": "Vịnh Hạ Long, Quảng Ninh",
+    "km": 6.7,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (6.7km) + 16.000₫"
+  },
+  {
+    "diaChi": "Sa Pa, Lào Cai",
+    "km": 15.3,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (15.3km) + 88.000₫"
+  },
+  {
+    "diaChi": "Mường La, Sơn La",
+    "km": 13.9,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (13.9km) + 72.000₫"
+  },
+  {
+    "diaChi": "Bắc Hà, Hà Giang",
+    "km": 6.4,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (6.4km) + 16.000₫"
+  },
+  {
+    "diaChi": "Đồng Văn, Hà Giang",
+    "km": 15.4,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (15.4km) + 88.000₫"
+  },
+  {
+    "diaChi": "Tân Tiến, Cao Bằng",
+    "km": 14.5,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (14.5km) + 80.000₫"
+  },
+  {
+    "diaChi": "Trùng Khánh, Cao Bằng",
+    "km": 7.1,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (7.1km) + 24.000₫"
+  },
+  {
+    "diaChi": "Mộc Châu, Sơn La",
+    "km": 8.6,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (8.6km) + 32.000₫"
+  },
+  {
+    "diaChi": "Bắc Kạn",
+    "km": 11.6,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (11.6km) + 56.000₫"
+  },
+  {
+    "diaChi": "Ngân Sơn, Lạng Sơn",
+    "km": 10.9,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (10.9km) + 48.000₫"
+  },
+  {
+    "diaChi": "Trùng Khánh",
+    "km": 3.4,
+    "coBaoGia": false,
+    "phiDong": null
+  },
+  {
+    "diaChi": "Hà Giang",
+    "km": 15,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (15km) + 80.000₫"
+  },
+  {
+    "diaChi": "Yên Bái",
+    "km": 15.7,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (15.7km) + 88.000₫"
+  },
+  {
+    "diaChi": "Lào Cai",
+    "km": 11.8,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (11.8km) + 56.000₫"
+  },
+  {
+    "diaChi": "Điện Biên Phủ",
+    "km": 10.3,
+    "coBaoGia": false,
+    "phiDong": "Phí di chuyển (10.3km) + 48.000₫"
+  }
+]
