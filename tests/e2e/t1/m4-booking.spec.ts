@@ -145,7 +145,7 @@ test.describe('T1 Pet NGON — M4 Wizard đặt lịch', () => {
     //   `reports/raw/probe-t1-nghivan.json` → `M4_004.nutDisabledChuaChonDichVu = false`
     // T1 để nút "Tiếp tục" ở bước 1 **luôn bật**, người dùng có thể bỏ qua
     // bước chọn dịch vụ và loài/cân nặng → vi phạm FR-M4-06.
-    // Ghi nhận trong defect log (DEF-025).
+    // Ghi nhận trong defect log (DEF-042).
     const nut = modal.getByRole('button', { name: /Tiếp tục/ });
     await expect(
       nut,

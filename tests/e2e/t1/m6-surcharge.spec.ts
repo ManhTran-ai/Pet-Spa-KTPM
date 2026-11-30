@@ -226,7 +226,7 @@ test.describe('T1 Pet NGON — M6 Phụ thu tại nhà', () => {
     //   `reports/raw/probe-t1-km-2026-11-22.json` → "Yên Bái" = 15.7 km,
     //   phí di chuyển hiển thị **88.000₫** (con số cố định), không phải
     //   "Liên hệ — Báo giá riêng".
-    // Ghi nhận trong defect log (DEF-026).
+    // Ghi nhận trong defect log (DEF-043).
     expect(
       noiDung,
       'Trên 15 km phải hiện "Liên hệ — Báo giá riêng" thay vì con số phụ thu cố định',
@@ -243,7 +243,7 @@ test.describe('T1 Pet NGON — M6 Phụ thu tại nhà', () => {
     const noiDung = await modal.innerText();
     // FR-M6-06: không hiện con số phụ thu cố định khi trên 15 km.
     //
-    // LỖI THẬT CỦA SITE ĐÍCH — cùng nguyên nhân với TC-T1-M6-018 (DEF-026):
+    // LỖI THẬT CỦA SITE ĐÍCH — cùng nguyên nhân với TC-T1-M6-018 (DEF-043):
     // site vẫn tính và hiển thị phụ thu theo công thức (88.000₫ cho 15.7 km).
     expect(noiDung).toMatch(/Liên hệ[\s\S]{0,60}Báo giá riêng/i);
   });
