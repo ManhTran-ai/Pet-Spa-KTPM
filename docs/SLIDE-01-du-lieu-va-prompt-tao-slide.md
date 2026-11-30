@@ -23,6 +23,8 @@ File nay la **bo du lieu + prompt** de Claude (ban web) tao slide. Claude **khon
 # PHAN 1 - DU LIEU THUC TE CHO SLIDE
 
 > Tat ca so lieu duoi day duoc rut tu repo (ngay 2026-11-30) bang lenh `npm run gate`, `npm run exit:check` va cac file tho `reports/execution-log.csv`, `docs/defects/defects.csv`. **Dung nguyen van ban trong file nay, khong sua so lieu.**
+>
+> **File nay tu chua day du moi so lieu can cho 10 slide** - da kiem chung 27/27 chi so khop voi nguon su that. Khong can kem them file so lieu nao tu project khac.
 
 ---
 
@@ -109,7 +111,7 @@ Ngang 7-12  Viet 238 test case -> Tu dong hoa -> Review cheo 4C -> System test
 Ngang 13-14 Cham Exit criteria -> Final Test Report -> Lessons Learned -> Dong goi ho so
 ```
 
-**3 ho so ban giao:** (1) Tom tat yeu cau phan mem · (2) Tom tat Test Plan · (3) File Excel thiet ke va mo ta test case · (4) Tom tat ket qua kiem thu va loi
+**4 ho so ban giao:** (1) Tom tat yeu cau phan mem · (2) Tom tat Test Plan · (3) File Excel thiet ke va mo ta test case · (4) Tom tat ket qua kiem thu va loi
 
 ---
 
@@ -371,6 +373,7 @@ trinh bay bao cao tot tat noi dung va ket qua cua do an mon hoc "Thiet ke va Kie
 QUY TAC QUAN TRONG:
 - Toan bo noi dung va so lieu da duoc cung cap san trong file dinh kem. KHONG tu them, KHONG uoc luong,
   KHONG sua so lieu nao. Neu thieu du lieu, dung dung so lieu trong file.
+- File dinh kem nay la nguon du lieu DUY NHAT. Khong co file so lieu nao khac can kem vao.
 - Tieng Viet co dau day du, dung cach viet cot toi uu cho sinh vien (khong dung tu tieng Anh).
 - Moi slide it chu, dung bang/bieu do de trinh bay, khong dung doan van dai.
 - 10 slide bat buoc, dung thu tu duoi day.
@@ -433,7 +436,7 @@ Ngang 1-3: Kiem tra 3 he thong -> Viet SRS -> Inspection SRS (6 buoc, 10 phat hi
 Ngang 4-6: Thiet ke test EP/BVA/DT/ST/UC -> 4 CFG McCabe -> 5 tai lieu -> Technical Review (3 Major + 2 Minor da sua)
 Ngang 7-12: Viet 238 test case -> Tu dong hoa -> Review cheo 4C -> System test -> Kiem thu tich hop -> Regression vong 1 (0 hoi quy)
 Ngang 13-14: Cham Exit criteria -> Final Test Report -> Lessons Learned -> Dong goi ho so
-Dong chu nho: 3 ho so ban giao: (1) Tom tat yeu cau (2) Tom tat Test Plan (3) File Excel test case (4) Tom tat ket qua va loi
+Dong chu nho: 4 ho so ban giao: (1) Tom tat yeu cau (2) Tom tat Test Plan (3) File Excel test case (4) Tom tat ket qua va loi
 
 --- SLIDE 5: SAN PHAM 1 - DAC TA DICH ---
 Tieu de: San pham 1 - Dac ta yeu cau phan mem (SRS-01)
@@ -601,8 +604,9 @@ YEU CAU CUOI:
 | Muc | Huong dan |
 |---|---|
 | **Cach dung** | Copy toan bo file nay, dan vao Claude (ban web) kem file dinh kem, gui prompt o PHAN 2. Claude se tao slide tu dong tu du lieu o PHAN 1. |
+| **Co can kem them file so lieu khong?** | **KHONG.** Toan bo so lieu da duoc nhung san trong PHAN 1 va da kiem chung 27/27 chi so voi nguon su that (`scripts/lib/canonical.mjs`, `reports/execution-log.csv`, `docs/defects/defects.csv`). Claude web khong co quyen truy cap repo nen du lieu phai nam trong file nay. |
 | **Neu Claude thieu slide** | Doi lai bang: "Tao them slide cho 4 he thong dang hoat dong va chen vao slide 2." |
-| **Neu can them anh minh hoa** | Nem cac file sau kem vao, Claude se tu chon anh phu hop: `reports/raw/day-09-t1-home.png`, `reports/raw/day-09-t2-wizard.png`, `reports/raw/day-09-t3-drawer.png`, `reports/raw/nfr-04-005-T3-360px.png`, `reports/playwright/**/test-failed-1.png` (anh loi that cua DEF-043). |
+| **Neu can them anh minh hoa (tuy chon)** | Chi khi muon co ANH THAT trong slide. Nem cac file sau kem vao, Claude se tu chon anh phu hop: `reports/raw/day-09-t1-home.png`, `reports/raw/day-09-t2-wizard.png`, `reports/raw/day-09-t3-drawer.png`, `reports/raw/nfr-04-005-T3-360px.png`, `reports/playwright/**/test-failed-1.png` (anh loi that cua DEF-043). Khong co anh thi slide van hoan chinh, chi co bang va bieu do. |
 | **Neu can mau rieng** | Doi dong "PHONG CACH THIET KE" trong prompt: doi mau nen, mau accent, font. |
 | **Neu can ban rut gon 1 slide** | Bo slide 6 (thiet ke test) va gop phan McCabe vao slide 5, hoac bo slide 9 (NFR) va gop bang Lighthouse vao slide 7. |
 | **Nhom muon tu danh gia 9/10 hoac khac** | Doi cot "Diem" o bang slide 10. |
